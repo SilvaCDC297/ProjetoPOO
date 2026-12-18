@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>As Minhas Reservas | Gestão de Espaços Desportivos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="prototype-switcher">
+    <span>Sistema Web POO: <strong>Minhas Reservas & Cancelamento</strong> - UC10, UC12</span>
+    <a href="index.html">← Painel Principal</a>
+  </div>
+
+  <header class="app-header">
+    <a href="index.html" class="brand">
+      <span>⚽ Gestão Desportiva POO</span>
+    </a>
+    <nav class="main-nav">
+      <a href="catalogo_espacos.html">Espaços</a>
+      <a href="minhas_reservas.html" class="active">As Minhas Reservas</a>
+      <a href="admin_espacos.html" class="nav-admin-only">Administração</a>
+      <a href="admin_relatorios.html" class="nav-admin-only">Relatórios</a>
+      <a href="perfil.html" class="user-pill">
+        <div class="avatar-circle">?</div>
+        <span>A carregar...</span>
+      </a>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <div class="page-title">
+      <h1>As Minhas Reservas</h1>
+      <p>Consulte o histórico dos seus agendamentos, o estado de aprovação e efetue anulações se necessário.</p>
+    </div>
+    <div>
+      <a href="catalogo_espacos.html" class="btn btn-primary">+ Nova Reserva</a>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label for="filtro-res-estado" style="font-size: 0.85rem; font-weight: 600;">Filtrar por Estado:</label>
+        <select id="filtro-res-estado" class="form-control" onchange="filtrar()">
+          <option value="todos">Todos os Estados</option>
+          <option value="Pendente">Pendente</option>
+          <option value="Confirmada">Confirmada</option>
+          <option value="Concluida">Concluída</option>
+          <option value="Cancelada">Cancelada</option>
+          <option value="Expirada">Expirada</option>
+        </select>
+      </div>
+
+      <div class="filter-group" style="margin-left: auto;">
+        <span id="contador-reservas" style="font-size: 0.85rem; color: #64748b;">A carregar reservas...</span>
+      </div>
+    </div>
+
+    <!-- Table of Reservations -->
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID Reserva</th>
+            <th>Espaço Desportivo</th>
+            <th>Data</th>
+            <th>Horário</th>
+            <th>Equipamentos</th>
+            <th>Custo</th>
+            <th>Estado Atual</th>
+            <th style="text-align: right;">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-reservas-body">
+          <tr>
+            <td colspan="8" style="text-align: center; padding: 2rem; color: #64748b;">
+              A obter reservas do servidor...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Projeto POO - Gestão de Reservas de Espaços Desportivos &copy; 2026</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    let reservas = [];
+
+    async function carregarMinhasReservas() {
+      const user = getCurrentUser();
+      if (!user) {
+        showAlert('Faça login para ver as suas reservas.', 'info');
+        setTimeout(() => window.location.href = 'login_registo.html', 800);
+        return;
+      }
+
+      try {
+        const url = user.podeGerir 
+          ? '/api/reservas' 
+          : `/api/reservas/minhas/${user.id}`;
+        
+        const resp = await fetch(url);
+        reservas = await resp.json();
+        filtrar();
+      } catch (err) {
+        document.getElementById('tabela-reservas-body').innerHTML = `
+          <tr><td colspan="8" style="text-align:center; color:#ef4444; padding:2rem;">Erro ao carregar reservas.</td></tr>`;
+      }
+    }
+
+    function filtrar() {
+      const estadoFiltro = document.getElementById('filtro-res-estado').value;
+      const filtradas = reservas.filter(r => estadoFiltro === 'todos' || r.estado.toLowerCase() === estadoFiltro.toLowerCase());
+      
+      document.getElementById('contador-reservas').innerHTML = `A exibir <strong>${filtradas.length}</strong> agendamento(s)`;
+      renderizar(filtradas);
+    }
+
+    function renderizar(lista) {
+      const tbody = document.getElementById('tabela-reservas-body');
+      if (lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:2rem; color:#64748b;">Nenhuma reserva encontrada.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = lista.map(r => {
+        const canCancel = (r.estado === 'Pendente' || r.estado === 'Confirmada');
+        const eqStr = r.equipamentos.length > 0 ? r.equipamentos.map(e => `${e.quantidade}x ${e.nome}`).join(', ') : 'Nenhum';
+
+        return `
+          <tr>
+            <td><strong>#${r.id}</strong></td>
+            <td>${r.espaco.nome}</td>
+            <td>${r.data}</td>
+            <td>${r.horaInicio} - ${r.horaFim}</td>
+            <td style="font-size:0.8rem; color:#475569;">${eqStr}</td>
+            <td style="font-weight:600; color:var(--primary);">${r.custoTotal.toFixed(2)} €</td>
+            <td><span class="badge ${badgeClasse(r.estado)}">${r.estado}</span></td>
+            <td style="text-align: right;">
+              ${canCancel 
+                ? `<button class="btn btn-danger btn-sm" onclick="cancelarReserva('${r.id}')">Cancelar</button>` 
+                : `<span style="font-size:0.8rem; color:#94a3b8;">--</span>`}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function badgeClasse(estado) {
+      switch (estado) {
+        case 'Pendente': return 'badge-pendente';
+        case 'Confirmada': return 'badge-confirmada';
+        case 'Concluida': return 'badge-confirmada';
+        case 'Cancelada': return 'badge-cancelada';
+        case 'Expirada': return 'badge-cancelada';
+        default: return 'badge-tipo';
+      }
+    }
+
+    async function cancelarReserva(reservaId) {
+      if (!confirm(`Tem a certeza que deseja cancelar a reserva #${reservaId}?`)) return;
+      const user = getCurrentUser();
+
+      try {
+        const resp = await fetch(`/api/reservas/${reservaId}/cancelar?utilizadorId=${user.id}`, {
+          method: 'PUT'
+        });
+        const data = await resp.json();
+
+        if (resp.ok && data.sucesso) {
+          showAlert(data.mensagem, 'success');
+          carregarMinhasReservas();
+        } else {
+          showAlert(data.mensagem || 'Falha ao cancelar reserva.', 'error');
+        }
+      } catch (err) {
+        showAlert('Erro ao comunicar cancelamento.', 'error');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', carregarMinhasReservas);
+  </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autenticação | Gestão de Espaços Desportivos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="prototype-switcher">
+    <span>Sistema Web POO: <strong>Autenticação (Login & Registo)</strong> - UC01, UC02</span>
+    <a href="index.html">← Painel Principal</a>
+  </div>
+
+  <header class="app-header">
+    <a href="index.html" class="brand">
+      <span>⚽ Gestão Desportiva POO</span>
+    </a>
+    <nav class="main-nav">
+      <a href="catalogo_espacos.html">Consultar Espaços</a>
+    </nav>
+  </header>
+
+  <main class="container" style="display:flex; justify-content:center; align-items:center; min-height:75vh;">
+    <div class="form-card" style="width: 100%; max-width: 480px;">
+      
+      <!-- Tab Switcher -->
+      <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; background: #f1f5f9; padding: 4px; border-radius: 8px;">
+        <button id="tab-login" class="btn btn-primary btn-sm" style="flex: 1;" onclick="switchAuthTab('login')">
+          Entrar (Login)
+        </button>
+        <button id="tab-register" class="btn btn-secondary btn-sm" style="flex: 1;" onclick="switchAuthTab('register')">
+          Criar Conta (Registo)
+        </button>
+      </div>
+
+      <!-- Login Form Box -->
+      <div id="login-box">
+        <h2 style="font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--secondary);">Bem-vindo de volta</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+          Introduza as suas credenciais para gerir e efetuar reservas.
+        </p>
+
+        <form id="form-login">
+          <div class="form-group">
+            <label for="login-email">Endereço de Email</label>
+            <input type="email" id="login-email" class="form-control" style="width: 100%;" placeholder="exemplo@estudante.pt" value="aluno@estudante.pt" required>
+          </div>
+
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between;">
+              <label for="login-password">Palavra-passe</label>
+            </div>
+            <input type="password" id="login-password" class="form-control" style="width: 100%;" value="pass123" required>
+          </div>
+
+          <button type="submit" id="btn-submit-login" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+            Entrar na Plataforma
+          </button>
+        </form>
+
+        <div style="margin-top: 1.5rem; padding: 1rem; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border); font-size: 0.8rem; color: #475569;">
+          <strong>Contas de Demonstração (C# .NET):</strong><br>
+          • <strong>Sócio / Atleta:</strong> <code>aluno@estudante.pt</code> (pass: <code>pass123</code>)<br>
+          • <strong>Admin:</strong> <code>admin@complexo.pt</code> (pass: <code>admin123</code>)
+        </div>
+      </div>
+
+      <!-- Register Form Box -->
+      <div id="register-box" style="display: none;">
+        <h2 style="font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--secondary);">Criar Nova Conta</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+          Registe-se para aceder ao agendamento de instalações desportivas.
+        </p>
+
+        <form id="form-register">
+          <div class="form-group">
+            <label for="reg-name">Nome Completo</label>
+            <input type="text" id="reg-name" class="form-control" style="width: 100%;" placeholder="ex: Tiago Ferreira" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" class="form-control" style="width: 100%;" placeholder="tiago@estudante.pt" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-pass">Palavra-passe</label>
+            <input type="password" id="reg-pass" class="form-control" style="width: 100%;" placeholder="Mínimo 6 caracteres" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-perfil">Tipo de Conta</label>
+            <select id="reg-perfil" class="form-control" style="width: 100%;">
+              <option value="false">Sócio / Atleta (Utilizador Normal)</option>
+              <option value="true">Administrador do Complexo</option>
+            </select>
+          </div>
+
+          <button type="submit" id="btn-submit-reg" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+            Concluir Registo
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Projeto POO - Gestão de Reservas de Espaços Desportivos &copy; 2026</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const btn = document.getElementById('btn-submit-login');
+      btn.disabled = true;
+      btn.innerText = 'A autenticar...';
+
+      try {
+        const resp = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await resp.json();
+
+        if (resp.ok && data.sucesso) {
+          setCurrentUser(data.utilizador);
+          showAlert(`Bem-vindo, ${data.utilizador.nome}!`, 'success');
+          setTimeout(() => {
+            window.location.href = 'catalogo_espacos.html';
+          }, 800);
+        } else {
+          showAlert(data.mensagem || 'Credenciais inválidas.', 'error');
+        }
+      } catch (err) {
+        showAlert('Erro de comunicação com o servidor.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Entrar na Plataforma';
+      }
+    });
+
+    document.getElementById('form-register').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('reg-name').value;
+      const email = document.getElementById('reg-email').value;
+      const password = document.getElementById('reg-pass').value;
+      const isAdmin = document.getElementById('reg-perfil').value === 'true';
+
+      try {
+        const resp = await fetch('/api/auth/registo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nome, email, password, isAdmin })
+        });
+        const data = await resp.json();
+
+        if (resp.ok && data.sucesso) {
+          showAlert('Conta criada com sucesso! Faça login.', 'success');
+          switchAuthTab('login');
+          document.getElementById('login-email').value = email;
+          document.getElementById('login-password').value = password;
+        } else {
+          showAlert(data.mensagem || 'Falha ao criar conta.', 'error');
+        }
+      } catch (err) {
+        showAlert('Erro ao comunicar com o servidor.', 'error');
+      }
+    });
+  </script>
+</body>
+</html>
