@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Web | Gestão de Espaços Desportivos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Showcase Navigation -->
+  <div class="prototype-switcher">
+    <span><strong>Entrega 3 (40%)</strong> - Solução Web Completa em ASP.NET Core &amp; C# POO</span>
+    <div>
+      <a href="login_registo.html">Login/Registo</a> |
+      <a href="catalogo_espacos.html">Catálogo</a> |
+      <a href="minhas_reservas.html">Minhas Reservas</a> |
+      <a href="admin_espacos.html">Admin Espaços</a> |
+      <a href="admin_reservas.html">Admin Reservas</a> |
+      <a href="admin_relatorios.html">Relatórios</a>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <a href="index.html" class="brand">
+      <span>⚽ Gestão Desportiva POO</span>
+      <span class="brand-badge" style="background:#10b981;">Web App</span>
+    </a>
+    <nav class="main-nav">
+      <a href="catalogo_espacos.html">Espaços</a>
+      <a href="minhas_reservas.html">As Minhas Reservas</a>
+      <a href="admin_espacos.html" class="nav-admin-only">Administração</a>
+      <a href="admin_relatorios.html" class="nav-admin-only">Relatórios</a>
+      <a href="perfil.html" class="user-pill">
+        <div class="avatar-circle">?</div>
+        <span>A carregar...</span>
+      </a>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <div class="page-title">
+      <h1>Sistema de Gestão de Reservas de Espaços Desportivos</h1>
+      <p>Aplicação web interativa desenvolvida com Programação Orientada a Objetos, persistência JSON atómica e regras de negócio estritas.</p>
+    </div>
+    <div>
+      <span class="badge badge-confirmada" style="font-size:0.9rem; padding: 0.5rem 1rem;">Entrega 3: 40% Concluída</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total de Reservas</div>
+        <div id="home-total-reservas" class="stat-value">--</div>
+        <small style="color: #64748b;">Agendamentos ativos</small>
+      </div>
+      <div class="stat-card" style="border-left-color: #2563eb;">
+        <div class="stat-label">Instalações Desportivas</div>
+        <div id="home-total-espacos" class="stat-value">--</div>
+        <small style="color: #64748b;">Futebol, Ténis, Pavilhão, Fitness</small>
+      </div>
+      <div class="stat-card" style="border-left-color: #eab308;">
+        <div class="stat-label">Estados de Reserva</div>
+        <div class="stat-value">5</div>
+        <small style="color: #64748b;">Pendente, Confirmada, Concluída, Cancelada, Expirada</small>
+      </div>
+      <div class="stat-card" style="border-left-color: #10b981;">
+        <div class="stat-label">Arquitetura de Backend</div>
+        <div class="stat-value" style="font-size: 1.35rem; margin-top: 0.5rem;">C# .NET 10</div>
+        <small style="color: #64748b;">Persistência em JSON e sem uso de <code>var</code></small>
+      </div>
+    </div>
+
+    <h2 style="margin-bottom: 1.25rem; font-size: 1.35rem; color: var(--secondary);">Funcionalidades da Aplicação</h2>
+    
+    <div class="grid-3">
+      <!-- Card 1 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-tipo">Gestão de Utilizadores</span>
+            <h3 style="margin-top: 0.4rem;">Autenticação & Registo</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="font-size: 0.875rem; color: #64748b;">
+            Login com validação de password hash SHA256, registo de utilizadores com perfil de sócio ou administrador e gestão de sessão.
+          </p>
+        </div>
+        <div class="card-footer">
+          <small>Casos de Uso: UC01, UC02</small>
+          <a href="login_registo.html" class="btn btn-primary btn-sm">Aceder →</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-tipo">Recintos Desportivos</span>
+            <h3 style="margin-top: 0.4rem;">Catálogo de Espaços</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="font-size: 0.875rem; color: #64748b;">
+            Consulta das instalações, filtragem por modalidade, verificação de preços horários e especificações técnicas de cada espaço.
+          </p>
+        </div>
+        <div class="card-footer">
+          <small>Casos de Uso: UC04</small>
+          <a href="catalogo_espacos.html" class="btn btn-primary btn-sm">Ver Espaços →</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-tipo">Agendamento</span>
+            <h3 style="margin-top: 0.4rem;">Efetuar Nova Reserva</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="font-size: 0.875rem; color: #64748b;">
+            Marcação de horários com verificação automática de conflitos/sobreposições e requisição de equipamentos desportivos opcionais.
+          </p>
+        </div>
+        <div class="card-footer">
+          <small>Casos de Uso: UC09</small>
+          <a href="catalogo_espacos.html" class="btn btn-primary btn-sm">Reservar →</a>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-tipo">Área Pessoal</span>
+            <h3 style="margin-top: 0.4rem;">As Minhas Reservas</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="font-size: 0.875rem; color: #64748b;">
+            Histórico completo dos seus pedidos, acompanhamento do estado (Pendente, Confirmada, Cancelada) e cancelamento autónomo.
+          </p>
+        </div>
+        <div class="card-footer">
+          <small>Casos de Uso: UC10, UC12</small>
+          <a href="minhas_reservas.html" class="btn btn-primary btn-sm">Ver Minhas Reservas →</a>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-tipo" style="background:#fee2e2; color:#b91c1c;">Backoffice Admin</span>
+            <h3 style="margin-top: 0.4rem;">Gestão de Instalações</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="font-size: 0.875rem; color: #64748b;">
+            Adicionar novos campos e salas de fitness, editar tarifas horárias, alocar equipamentos e definir disponibilidade.
+          </p>
+        </div>
+        <div class="card-footer">
+          <small>Casos de Uso: UC05 a UC08</small>
+          <a href="admin_espacos.html" class="btn btn-secondary btn-sm">Gestão Recintos →</a>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-tipo" style="background:#fee2e2; color:#b91c1c;">Backoffice Admin</span>
+            <h3 style="margin-top: 0.4rem;">Aprovação & Relatórios</h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="font-size: 0.875rem; color: #64748b;">
+            Aprovação e bloqueio de reservas pendentes, taxas de ocupação polimórficas e estatísticas de utilização dos recintos.
+          </p>
+        </div>
+        <div class="card-footer">
+          <small>Casos de Uso: UC11, UC15</small>
+          <a href="admin_reservas.html" class="btn btn-secondary btn-sm">Aprovar Reservas →</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Projeto POO - Gestão de Reservas de Espaços Desportivos &copy; 2026 | Grupo: Dinis Alves (pv28377), João Silva (pv27638), Lara Pereira (pv33163)</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    async function carregarStatsHome() {
+      try {
+        const resp = await fetch('/api/relatorios/painel');
+        const data = await resp.json();
+        document.getElementById('home-total-reservas').innerText = data.totalReservas;
+        document.getElementById('home-total-espacos').innerText = data.totalEspacos;
+      } catch {
+        // valores default
+        document.getElementById('home-total-reservas').innerText = '3+';
+        document.getElementById('home-total-espacos').innerText = '4';
+      }
+    }
+    document.addEventListener('DOMContentLoaded', carregarStatsHome);
+  </script>
+</body>
+</html>

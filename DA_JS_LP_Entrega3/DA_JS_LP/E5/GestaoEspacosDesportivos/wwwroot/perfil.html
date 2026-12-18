@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil de Utilizador | Gestão de Espaços Desportivos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="prototype-switcher">
+    <span>Sistema Web POO: <strong>Gestão de Perfil de Utilizador</strong> - UC03</span>
+    <a href="index.html">← Painel Principal</a>
+  </div>
+
+  <header class="app-header">
+    <a href="index.html" class="brand">
+      <span>⚽ Gestão Desportiva POO</span>
+    </a>
+    <nav class="main-nav">
+      <a href="catalogo_espacos.html">Espaços</a>
+      <a href="minhas_reservas.html">As Minhas Reservas</a>
+      <a href="admin_espacos.html" class="nav-admin-only">Administração</a>
+      <a href="admin_relatorios.html" class="nav-admin-only">Relatórios</a>
+      <a href="perfil.html" class="user-pill active">
+        <div class="avatar-circle">?</div>
+        <span>A carregar...</span>
+      </a>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <div class="page-title">
+      <h1>O Meu Perfil de Utilizador</h1>
+      <p>Consulte os seus dados pessoais e de acesso na plataforma.</p>
+    </div>
+    <div>
+      <button onclick="logout()" class="btn btn-secondary">Terminar Sessão (Logout)</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="form-card" style="max-width: 600px; margin: 0 auto;">
+      
+      <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);">
+        <div id="avatar-grande" style="width: 70px; height: 70px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; font-weight: bold;">
+          --
+        </div>
+        <div>
+          <h2 id="perfil-nome" style="font-size: 1.3rem; color: var(--secondary);">--</h2>
+          <p id="perfil-email-sub" style="font-size: 0.85rem; color: var(--text-muted);">--</p>
+          <div style="margin-top: 0.25rem;">
+            <span id="perfil-badge" class="badge badge-confirmada">--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Identificador Único (ID)</label>
+        <input type="text" id="perfil-id" class="form-control" disabled style="width: 100%; background: #f8fafc;">
+      </div>
+
+      <div class="form-group">
+        <label>Nome Completo</label>
+        <input type="text" id="perfil-input-nome" class="form-control" disabled style="width: 100%; background: #f8fafc;">
+      </div>
+
+      <div class="form-group">
+        <label>Email Registado</label>
+        <input type="email" id="perfil-input-email" class="form-control" disabled style="width: 100%; background: #f8fafc;">
+      </div>
+
+      <div class="form-group">
+        <label>Permissões de Gestão (Polimorfismo)</label>
+        <input type="text" id="perfil-input-perm" class="form-control" disabled style="width: 100%; background: #f8fafc;">
+        <div class="form-text">Método <code>PodeGerirInstalacoes()</code> invocado polimorficamente via classe de domínio.</div>
+      </div>
+
+      <div style="margin-top: 2rem; display: flex; justify-content: space-between;">
+        <a href="catalogo_espacos.html" class="btn btn-primary">Ir para Catálogo de Espaços</a>
+        <button onclick="logout()" class="btn btn-danger">Terminar Sessão</button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Projeto POO - Gestão de Reservas de Espaços Desportivos &copy; 2026</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = getCurrentUser();
+      if (!user) {
+        showAlert('Inicie sessão para aceder ao perfil.', 'info');
+        setTimeout(() => window.location.href = 'login_registo.html', 800);
+        return;
+      }
+
+      document.getElementById('avatar-grande').innerText = getInitials(user.nome);
+      document.getElementById('perfil-nome').innerText = user.nome;
+      document.getElementById('perfil-email-sub').innerText = user.email;
+      document.getElementById('perfil-id').value = user.id;
+      document.getElementById('perfil-input-nome').value = user.nome;
+      document.getElementById('perfil-input-email').value = user.email;
+      document.getElementById('perfil-badge').innerText = user.perfil;
+      document.getElementById('perfil-input-perm').value = user.podeGerir 
+        ? 'Total (Administrador - Acesso a Gestão de Instalações, Aprovação e Relatórios)' 
+        : 'Sócio / Atleta (Reserva de Recintos e Consulta de Histórico Próprio)';
+    });
+  </script>
+</body>
+</html>
