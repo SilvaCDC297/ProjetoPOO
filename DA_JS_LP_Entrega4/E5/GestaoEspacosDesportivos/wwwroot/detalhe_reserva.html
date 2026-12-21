@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Efetuar Reserva | Gestão de Espaços Desportivos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="prototype-switcher">
+    <span>Sistema Web POO: <strong>Efetuar Reserva de Espaço</strong> - UC09</span>
+    <a href="catalogo_espacos.html">← Voltar ao Catálogo</a>
+  </div>
+
+  <header class="app-header">
+    <a href="index.html" class="brand">
+      <span>⚽ Gestão Desportiva POO</span>
+    </a>
+    <nav class="main-nav">
+      <a href="catalogo_espacos.html">Espaços</a>
+      <a href="minhas_reservas.html">As Minhas Reservas</a>
+      <a href="admin_espacos.html" class="nav-admin-only">Administração</a>
+      <a href="admin_relatorios.html" class="nav-admin-only">Relatórios</a>
+      <a href="perfil.html" class="user-pill">
+        <div class="avatar-circle">?</div>
+        <span>A carregar...</span>
+      </a>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <div class="page-title">
+      <h1 id="espaco-titulo">Formulário de Reserva</h1>
+      <p id="espaco-subtitulo">Preencha os detalhes da reserva. O sistema verificará se não existem sobreposições de horários.</p>
+    </div>
+    <div>
+      <a href="catalogo_espacos.html" class="btn btn-secondary">← Voltar ao Catálogo</a>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <div style="display: grid; grid-template-columns: 2fr 1.2fr; gap: 2rem; align-items: start;">
+      
+      <!-- Booking Form -->
+      <div class="card" style="padding: 2rem;">
+        <h2 style="font-size: 1.25rem; margin-bottom: 1.5rem; color: var(--secondary);">Dados do Agendamento</h2>
+        
+        <form id="form-reserva">
+          
+          <div class="form-group">
+            <label>Utilizador Requerente</label>
+            <input type="text" id="campo-user" class="form-control" value="A carregar utilizador..." disabled style="width: 100%; background: #f1f5f9;">
+            <div class="form-text">Apenas utilizadores autenticados podem submeter reservas.</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="res-data">Data Pretendida *</label>
+              <input type="date" id="res-data" class="form-control" style="width: 100%;" required>
+            </div>
+            <div class="form-group">
+              <label>Estado do Espaço</label>
+              <div id="status-operacional" style="padding: 0.55rem 0; color: #16a34a; font-weight: 600; font-size: 0.9rem;">
+                ✔ Instalação Operacional
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="res-hora-inicio">Hora de Início *</label>
+              <input type="time" id="res-hora-inicio" class="form-control" style="width: 100%;" value="18:00" required>
+            </div>
+            <div class="form-group">
+              <label for="res-hora-fim">Hora de Fim *</label>
+              <input type="time" id="res-hora-fim" class="form-control" style="width: 100%;" value="19:30" required>
+            </div>
+          </div>
+
+          <!-- Mensagem dinâmica de sobreposição / validação -->
+          <div id="alerta-conflito" style="display: none; background: #fef2f2; border-left: 4px solid #ef4444; padding: 0.75rem 1rem; border-radius: 4px; margin-bottom: 1.5rem; font-size: 0.85rem; color: #991b1b;">
+          </div>
+
+          <!-- Gestão de Equipamentos Associados -->
+          <h3 style="font-size: 1.05rem; margin-bottom: 0.75rem; color: var(--secondary);">
+            Equipamentos Opcionais Disponíveis
+          </h3>
+          <div id="lista-equipamentos" style="background: #f8fafc; border: 1px solid var(--border); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+            <p style="font-size: 0.85rem; color: #64748b;">Nenhum equipamento associado a este espaço.</p>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+            <a href="catalogo_espacos.html" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" id="btn-submit-reserva" class="btn btn-primary">Submeter Pedido de Reserva</button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Price Breakdown Card -->
+      <div class="card" style="padding: 1.5rem; position: sticky; top: 1rem;">
+        <h3 style="font-size: 1.15rem; margin-bottom: 1rem; color: var(--secondary);">Resumo e Estimativa de Custo</h3>
+        
+        <div style="border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+            <span style="color: #64748b;">Tarifa Base (Recinto):</span>
+            <span id="resumo-preco-hora" style="font-weight: 600;">-- € / hora</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+            <span style="color: #64748b;">Duração estimada:</span>
+            <span id="resumo-duracao" style="font-weight: 600;">1.5 horas</span>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <span style="font-size: 1.1rem; font-weight: bold; color: var(--secondary);">Total Estimado:</span>
+          <span id="resumo-total" style="font-size: 1.45rem; font-weight: 800; color: var(--primary);">-- €</span>
+        </div>
+
+        <div style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 0.75rem; border-radius: 6px; font-size: 0.775rem; color: #1e40af;">
+          <strong>Regra de Negócio:</strong> A reserva transitará inicialmente para o estado <strong>Pendente</strong>, sendo validada e aprovada pelo Administrador.
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Projeto POO - Gestão de Reservas de Espaços Desportivos &copy; 2026</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    let espacoAtual = null;
+
+    async function init() {
+      const user = getCurrentUser();
+      if (!user) {
+        showAlert('Por favor, inicie sessão para fazer uma reserva.', 'info');
+        setTimeout(() => window.location.href = 'login_registo.html', 1000);
+        return;
+      }
+
+      document.getElementById('campo-user').value = `${user.nome} (${user.email}) - [${user.perfil}]`;
+
+      // Definir data predefinida para amanhã
+      const amanha = new Date();
+      amanha.setDate(amanha.getDate() + 1);
+      document.getElementById('res-data').value = amanha.toISOString().split('T')[0];
+
+      // Obter espacoId da querystring
+      const params = new URLSearchParams(window.location.search);
+      let espacoId = params.get('espacoId') || params.get('espaco');
+
+      try {
+        const respEspacos = await fetch('/api/espacos');
+        const espacos = await respEspacos.json();
+        
+        if (!espacoId && espacos.length > 0) {
+          espacoId = espacos[0].id;
+        }
+
+        espacoAtual = espacos.find(e => e.id === espacoId) || espacos[0];
+        if (espacoAtual) {
+          carregarEspacoNoForm(espacoAtual);
+        }
+      } catch (err) {
+        showAlert('Erro ao obter detalhes do espaço.', 'error');
+      }
+
+      document.getElementById('res-hora-inicio').addEventListener('change', calcularCusto);
+      document.getElementById('res-hora-fim').addEventListener('change', calcularCusto);
+    }
+
+    function carregarEspacoNoForm(espaco) {
+      document.getElementById('espaco-titulo').innerText = `Reserva: ${espaco.nome}`;
+      document.getElementById('espaco-subtitulo').innerText = `${espaco.descricaoTecnica} | Localização: ${espaco.localizacao}`;
+      document.getElementById('resumo-preco-hora').innerText = `${espaco.precoHora.toFixed(2)} € / hora`;
+
+      const containerEq = document.getElementById('lista-equipamentos');
+      if (espaco.equipamentos && espaco.equipamentos.length > 0) {
+        containerEq.innerHTML = espaco.equipamentos.map((eq, i) => `
+          <label style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; font-size: 0.9rem;">
+            <span>
+              <input type="checkbox" id="chk-eq-${eq.id}" data-eqid="${eq.id}" style="margin-right: 0.5rem;" onchange="calcularCusto()">
+              <strong>${eq.nome}</strong> (Disponível: ${eq.quantidadeDisponivel})
+            </span>
+            <input type="number" id="qtd-eq-${eq.id}" min="1" max="${eq.quantidadeDisponivel}" value="1" class="form-control" style="width: 70px;">
+          </label>
+        `).join('');
+      } else {
+        containerEq.innerHTML = '<p style="font-size: 0.85rem; color: #64748b;">Nenhum equipamento adicional para este espaço.</p>';
+      }
+
+      calcularCusto();
+    }
+
+    function calcularCusto() {
+      if (!espacoAtual) return;
+      const ini = document.getElementById('res-hora-inicio').value;
+      const fim = document.getElementById('res-hora-fim').value;
+      if (!ini || !fim) return;
+
+      const [hIni, mIni] = ini.split(':').map(Number);
+      const [hFim, mFim] = fim.split(':').map(Number);
+      let duracao = (hFim + mFim/60) - (hIni + mIni/60);
+      if (duracao <= 0) duracao = 1;
+
+      document.getElementById('resumo-duracao').innerText = `${duracao.toFixed(1)} horas`;
+      const total = espacoAtual.precoHora * duracao;
+      document.getElementById('resumo-total').innerText = `${total.toFixed(2)} €`;
+    }
+
+    document.getElementById('form-reserva').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      const alerta = document.getElementById('alerta-conflito');
+      alerta.style.display = 'none';
+
+      const data = document.getElementById('res-data').value;
+      const horaInicio = document.getElementById('res-hora-inicio').value;
+      const horaFim = document.getElementById('res-hora-fim').value;
+
+      // Equipamentos selecionados
+      const equipamentos = {};
+      if (espacoAtual.equipamentos) {
+        espacoAtual.equipamentos.forEach(eq => {
+          const chk = document.getElementById(`chk-eq-${eq.id}`);
+          const qtd = document.getElementById(`qtd-eq-${eq.id}`);
+          if (chk && chk.checked) {
+            equipamentos[eq.id] = parseInt(qtd.value) || 1;
+          }
+        });
+      }
+
+      const payload = {
+        utilizadorId: user.id,
+        espacoId: espacoAtual.id,
+        data,
+        horaInicio,
+        horaFim,
+        equipamentos
+      };
+
+      const btn = document.getElementById('btn-submit-reserva');
+      btn.disabled = true;
+      btn.innerText = 'A processar reserva...';
+
+      try {
+        const resp = await fetch('/api/reservas', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const resData = await resp.json();
+
+        if (resp.ok && resData.sucesso) {
+          showAlert('Reserva criada com sucesso no estado Pendente!', 'success');
+          setTimeout(() => {
+            window.location.href = 'minhas_reservas.html';
+          }, 1000);
+        } else {
+          alerta.style.display = 'block';
+          alerta.innerHTML = `<strong>Atenção:</strong> ${resData.mensagem || 'Não foi possível efetuar a reserva.'}`;
+          showAlert(resData.mensagem || 'Falha na reserva.', 'error');
+        }
+      } catch (err) {
+        showAlert('Erro de comunicação ao criar reserva.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Submeter Pedido de Reserva';
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

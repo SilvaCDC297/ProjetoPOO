@@ -1,0 +1,42 @@
+[
+  {
+    "$tipo": "admin",
+    "Departamento": "Dire\u00E7\u00E3o Desportiva",
+    "NivelAcesso": 1,
+    "Id": "USR-30436",
+    "Nome": "Administrador Geral",
+    "Email": "admin@complexo.pt",
+    "PasswordHash": "240BE518FABD2724DDB6F04EEB1DA5967448D7E831C08C8FA822809F74C720A9",
+    "Perfil": 1
+  },
+  {
+    "$tipo": "normal",
+    "NumeroSocio": "S-1001",
+    "Telefone": "912345678",
+    "Id": "USR-62226",
+    "Nome": "Aluno / S\u00F3cio",
+    "Email": "aluno@estudante.pt",
+    "PasswordHash": "9B8769A4A742959A2D0298C36FB70623F2DFACDA8436237DF08D8DFD5B37374C",
+    "Perfil": 0
+  },
+  {
+    "$tipo": "normal",
+    "NumeroSocio": "pv27638",
+    "Telefone": "923456789",
+    "Id": "USR-27571",
+    "Nome": "Jo\u00E3o Silva",
+    "Email": "joao@estudante.pt",
+    "PasswordHash": "9B8769A4A742959A2D0298C36FB70623F2DFACDA8436237DF08D8DFD5B37374C",
+    "Perfil": 0
+  },
+  {
+    "$tipo": "normal",
+    "NumeroSocio": "pv33163",
+    "Telefone": "934567890",
+    "Id": "USR-52348",
+    "Nome": "Lara Pereira",
+    "Email": "lara@estudante.pt",
+    "PasswordHash": "9B8769A4A742959A2D0298C36FB70623F2DFACDA8436237DF08D8DFD5B37374C",
+    "Perfil": 0
+  }
+]

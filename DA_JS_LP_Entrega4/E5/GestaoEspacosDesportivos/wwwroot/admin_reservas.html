@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Gestão Global de Reservas | POO</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="prototype-switcher">
+    <span>Sistema Web POO: <strong>Backoffice - Aprovação e Gestão de Reservas</strong> - UC10, UC11</span>
+    <a href="index.html">← Painel Principal</a>
+  </div>
+
+  <header class="app-header">
+    <a href="index.html" class="brand">
+      <span>⚽ Gestão Desportiva POO</span>
+      <span class="brand-badge" style="background:#e11d48;">Admin</span>
+    </a>
+    <nav class="main-nav">
+      <a href="admin_espacos.html">Espaços & Equipamentos</a>
+      <a href="admin_reservas.html" class="active">Gestão de Reservas</a>
+      <a href="admin_relatorios.html">Relatórios & Estatísticas</a>
+      <a href="perfil.html" class="user-pill">
+        <div class="avatar-circle" style="background:#e11d48;">AD</div>
+        <span>Administrador</span>
+      </a>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <div class="page-title">
+      <h1>Aprovação e Controlo Global de Reservas</h1>
+      <p>Gerencie o ciclo de vida dos pedidos: aprove reservas pendentes, conclua ou faça cancelamentos.</p>
+    </div>
+    <div>
+      <span id="badge-pendentes-contagem" class="badge badge-pendente" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">
+        0 Pendentes
+      </span>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label for="filtro-admin-res" style="font-size: 0.85rem; font-weight: 600;">Estado:</label>
+        <select id="filtro-admin-res" class="form-control" onchange="aplicarFiltro()">
+          <option value="todos">Todos os Estados</option>
+          <option value="Pendente" selected>Apenas Pendentes (Aprovação)</option>
+          <option value="Confirmada">Confirmadas</option>
+          <option value="Concluida">Concluídas</option>
+          <option value="Cancelada">Canceladas</option>
+          <option value="Expirada">Expiradas</option>
+        </select>
+      </div>
+
+      <div class="filter-group" style="flex: 1;">
+        <input type="text" id="filtro-texto" class="form-control" placeholder="Filtrar por utilizador ou espaço..." style="width: 100%;" oninput="aplicarFiltro()">
+      </div>
+    </div>
+
+    <!-- Table of Reservations for Admin -->
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Utilizador</th>
+            <th>Espaço Desportivo</th>
+            <th>Data & Horário</th>
+            <th>Equipamentos</th>
+            <th>Custo</th>
+            <th>Estado Atual</th>
+            <th style="text-align: right;">Ações de Gestão</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-admin-reservas">
+          <tr>
+            <td colspan="8" style="text-align: center; padding: 2rem; color: #64748b;">A carregar reservas do sistema...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Projeto POO - Gestão de Reservas de Espaços Desportivos &copy; 2026</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    let reservas = [];
+
+    async function carregarTodasReservas() {
+      const user = getCurrentUser();
+      if (!user || !user.podeGerir) {
+        showAlert('Acesso restrito a Administradores.', 'error');
+        setTimeout(() => window.location.href = 'login_registo.html', 1000);
+        return;
+      }
+
+      try {
+        const resp = await fetch('/api/reservas');
+        reservas = await resp.json();
+
+        const pendentes = reservas.filter(r => r.estado === 'Pendente').length;
+        document.getElementById('badge-pendentes-contagem').innerText = `${pendentes} Reserva(s) Pendente(s)`;
+
+        aplicarFiltro();
+      } catch (err) {
+        document.getElementById('tabela-admin-reservas').innerHTML = `
+          <tr><td colspan="8" style="text-align:center; color:#ef4444; padding:2rem;">Erro ao carregar reservas.</td></tr>`;
+      }
+    }
+
+    function aplicarFiltro() {
+      const estadoFiltro = document.getElementById('filtro-admin-res').value;
+      const texto = document.getElementById('filtro-texto').value.toLowerCase().trim();
+
+      const filtradas = reservas.filter(r => {
+        const matchEstado = (estadoFiltro === 'todos' || r.estado.toLowerCase() === estadoFiltro.toLowerCase());
+        const matchTexto = !texto || 
+          r.utilizador.nome.toLowerCase().includes(texto) || 
+          r.espaco.nome.toLowerCase().includes(texto) ||
+          r.id.toLowerCase().includes(texto);
+        return matchEstado && matchTexto;
+      });
+
+      renderizar(filtradas);
+    }
+
+    function renderizar(lista) {
+      const tbody = document.getElementById('tabela-admin-reservas');
+      if (lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:2rem; color:#64748b;">Nenhuma reserva encontrada para o filtro.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = lista.map(r => {
+        const eqStr = r.equipamentos.length > 0 ? r.equipamentos.map(e => `${e.quantidade}x ${e.nome}`).join(', ') : 'Nenhum';
+        const isPendente = r.estado === 'Pendente';
+        const isConfirmada = r.estado === 'Confirmada';
+
+        return `
+          <tr style="${isPendente ? 'background: #fffbeb;' : ''}">
+            <td><strong>#${r.id}</strong></td>
+            <td>
+              <strong>${r.utilizador.nome}</strong><br>
+              <small style="color: #64748b;">${r.utilizador.email}</small>
+            </td>
+            <td>${r.espaco.nome}</td>
+            <td>${r.data}<br><small style="color:#64748b;">${r.horaInicio} - ${r.horaFim}</small></td>
+            <td style="font-size:0.8rem; color:#475569;">${eqStr}</td>
+            <td style="font-weight:600; color:var(--primary);">${r.custoTotal.toFixed(2)} €</td>
+            <td><span class="badge ${badgeClasse(r.estado)}">${r.estado}</span></td>
+            <td style="text-align: right;">
+              ${isPendente ? `
+                <button class="btn btn-primary btn-sm" onclick="confirmarReserva('${r.id}')">✔ Aprovar</button>
+                <button class="btn btn-danger btn-sm" onclick="cancelarReserva('${r.id}')">✖ Rejeitar</button>
+              ` : ''}
+              ${isConfirmada ? `
+                <button class="btn btn-secondary btn-sm" onclick="concluirReserva('${r.id}')">Concluir</button>
+                <button class="btn btn-danger btn-sm" onclick="cancelarReserva('${r.id}')">Cancelar</button>
+              ` : ''}
+              ${!isPendente && !isConfirmada ? `<span style="font-size:0.8rem; color:#94a3b8;">Fechada</span>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function badgeClasse(estado) {
+      switch (estado) {
+        case 'Pendente': return 'badge-pendente';
+        case 'Confirmada': return 'badge-confirmada';
+        case 'Concluida': return 'badge-confirmada';
+        case 'Cancelada': return 'badge-cancelada';
+        case 'Expirada': return 'badge-cancelada';
+        default: return 'badge-tipo';
+      }
+    }
+
+    async function confirmarReserva(id) {
+      try {
+        const resp = await fetch(`/api/reservas/${id}/confirmar`, { method: 'PUT' });
+        const data = await resp.json();
+        if (resp.ok && data.sucesso) {
+          showAlert(data.mensagem, 'success');
+          carregarTodasReservas();
+        } else {
+          showAlert(data.mensagem || 'Erro ao aprovar.', 'error');
+        }
+      } catch (err) {
+        showAlert('Erro ao comunicar aprovação.', 'error');
+      }
+    }
+
+    async function cancelarReserva(id) {
+      if (!confirm(`Rejeitar/cancelar a reserva #${id}?`)) return;
+      const user = getCurrentUser();
+      try {
+        const resp = await fetch(`/api/reservas/${id}/cancelar?utilizadorId=${user.id}`, { method: 'PUT' });
+        const data = await resp.json();
+        if (resp.ok && data.sucesso) {
+          showAlert(data.mensagem, 'success');
+          carregarTodasReservas();
+        } else {
+          showAlert(data.mensagem || 'Erro ao cancelar.', 'error');
+        }
+      } catch (err) {
+        showAlert('Erro ao comunicar cancelamento.', 'error');
+      }
+    }
+
+    async function concluirReserva(id) {
+      try {
+        const resp = await fetch(`/api/reservas/${id}/concluir`, { method: 'PUT' });
+        const data = await resp.json();
+        if (resp.ok && data.sucesso) {
+          showAlert(data.mensagem, 'success');
+          carregarTodasReservas();
+        } else {
+          showAlert(data.mensagem || 'Erro ao concluir.', 'error');
+        }
+      } catch (err) {
+        showAlert('Erro ao comunicar conclusão.', 'error');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', carregarTodasReservas);
+  </script>
+</body>
+</html>

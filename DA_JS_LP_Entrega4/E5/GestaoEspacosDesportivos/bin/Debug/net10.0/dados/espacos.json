@@ -1,0 +1,91 @@
+[
+  {
+    "$tipo": "campo_futebol",
+    "TipoPiso": "Sint\u00E9tico 4G",
+    "TemIluminacao": true,
+    "Id": "ESP-FUT-01",
+    "Nome": "Campo Sint\u00E9tico Principal",
+    "Tipo": 0,
+    "Localizacao": "Complexo Exterior - Setor Norte",
+    "CapacidadeMaxima": 22,
+    "Estado": 0,
+    "PrecoHora": 45,
+    "Equipamentos": [
+      {
+        "Id": "EQ-BOLA-FUT",
+        "Nome": "Bolas de Futebol Regulamentares",
+        "QuantidadeTotal": 10,
+        "QuantidadeDisponivel": 10,
+        "Estado": 1
+      },
+      {
+        "Id": "EQ-REDE-FUT",
+        "Nome": "Redes de Baliza Pro",
+        "QuantidadeTotal": 2,
+        "QuantidadeDisponivel": 2,
+        "Estado": 0
+      }
+    ]
+  },
+  {
+    "$tipo": "court_tenis",
+    "TipoSuperficie": "Terra Batida",
+    "IsCoberto": true,
+    "Id": "ESP-TEN-01",
+    "Nome": "Court Central de T\u00E9nis",
+    "Tipo": 1,
+    "Localizacao": "Complexo Central",
+    "CapacidadeMaxima": 4,
+    "Estado": 0,
+    "PrecoHora": 20,
+    "Equipamentos": [
+      {
+        "Id": "EQ-RAQ-TEN",
+        "Nome": "Raquetes de T\u00E9nis Wilson",
+        "QuantidadeTotal": 8,
+        "QuantidadeDisponivel": 8,
+        "Estado": 1
+      },
+      {
+        "Id": "EQ-BOLA-TEN",
+        "Nome": "Tubos de Bolas de T\u00E9nis (Pack 4)",
+        "QuantidadeTotal": 15,
+        "QuantidadeDisponivel": 15,
+        "Estado": 0
+      }
+    ]
+  },
+  {
+    "$tipo": "pavilhao",
+    "PisoPolidesportivo": "Piso de Madeira Flutuante",
+    "Modalidades": [
+      "Futsal",
+      "Basquetebol",
+      "Andebol",
+      "Voleibol"
+    ],
+    "Id": "ESP-PAV-01",
+    "Nome": "Pavilh\u00E3o Polidesportivo Coberto",
+    "Tipo": 2,
+    "Localizacao": "Edif\u00EDcio Interior",
+    "CapacidadeMaxima": 100,
+    "Estado": 0,
+    "PrecoHora": 60,
+    "Equipamentos": [
+      {
+        "Id": "EQ-BOLA-BASQ",
+        "Nome": "Bolas de Basquetebol Molten",
+        "QuantidadeTotal": 12,
+        "QuantidadeDisponivel": 12,
+        "Estado": 1
+      },
+      {
+        "Id": "EQ-COLCH-GYM",
+        "Nome": "Colch\u00F5es de Prote\u00E7\u00E3o e Gin\u00E1stica",
+        "QuantidadeTotal": 20,
+        "QuantidadeDisponivel": 20,
+        "Estado": 1
+      }
+    ]
+  }
+]

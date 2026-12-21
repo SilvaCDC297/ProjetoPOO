@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Gestão de Espaços e Equipamentos | POO</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="prototype-switcher">
+    <span>Sistema Web POO: <strong>Backoffice - Gestão de Espaços & Equipamentos</strong> - UC05, UC06, UC07, UC08</span>
+    <a href="index.html">← Painel Principal</a>
+  </div>
+
+  <header class="app-header">
+    <a href="index.html" class="brand">
+      <span>⚽ Gestão Desportiva POO</span>
+      <span class="brand-badge" style="background:#e11d48;">Admin</span>
+    </a>
+    <nav class="main-nav">
+      <a href="admin_espacos.html" class="active">Espaços & Equipamentos</a>
+      <a href="admin_reservas.html">Gestão de Reservas</a>
+      <a href="admin_relatorios.html">Relatórios & Estatísticas</a>
+      <a href="perfil.html" class="user-pill">
+        <div class="avatar-circle" style="background:#e11d48;">AD</div>
+        <span>Administrador</span>
+      </a>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <div class="page-title">
+      <h1>Gestão de Espaços Desportivos e Equipamentos</h1>
+      <p>Cadastre novos recintos, configure capacidades, associe equipamentos e defina disponibilidades.</p>
+    </div>
+    <div>
+      <button class="btn btn-primary" onclick="openModal('modal-novo-espaco')">+ Novo Espaço Desportivo</button>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <!-- Table of Spaces -->
+    <div class="table-container" style="margin-bottom: 2rem;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome do Espaço</th>
+            <th>Tipo de Recinto</th>
+            <th>Localização</th>
+            <th>Capacidade Máx.</th>
+            <th>Tarifa / Hora</th>
+            <th>Equipamentos Associados</th>
+            <th>Estado</th>
+            <th style="text-align: right;">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-admin-espacos">
+          <tr>
+            <td colspan="9" style="text-align: center; padding: 2rem; color: #64748b;">A carregar recintos...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Modal Novo Espaço -->
+    <div id="modal-novo-espaco" class="modal-overlay">
+      <div class="modal-box" style="max-width: 600px;">
+        <div class="modal-header">
+          <h2 style="font-size: 1.25rem; color: var(--secondary);">Adicionar Novo Recinto Desportivo</h2>
+          <button class="modal-close" onclick="closeModal('modal-novo-espaco')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="form-novo-espaco">
+            <div class="form-group">
+              <label for="novo-nome">Nome da Instalação *</label>
+              <input type="text" id="novo-nome" class="form-control" style="width: 100%;" placeholder="ex: Campo Sintético 2" required>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label for="novo-tipo">Tipo de Espaço *</label>
+                <select id="novo-tipo" class="form-control" style="width: 100%;">
+                  <option value="CampoFutebol">Campo de Futebol</option>
+                  <option value="CourtTenis">Court de Ténis</option>
+                  <option value="Pavilhao">Pavilhão Polidesportivo</option>
+                  <option value="SalaFitness">Sala de Fitness</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="novo-preco">Preço por Hora (€) *</label>
+                <input type="number" step="0.5" id="novo-preco" class="form-control" style="width: 100%;" value="30.0" required>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label for="novo-local">Localização *</label>
+                <input type="text" id="novo-local" class="form-control" style="width: 100%;" placeholder="ex: Setor Sul - Bloco B" required>
+              </div>
+
+              <div class="form-group">
+                <label for="novo-capacidade">Capacidade Máxima *</label>
+                <input type="number" id="novo-capacidade" class="form-control" style="width: 100%;" value="20" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="novo-detalhe">Característica Específica (Piso / Superfície)</label>
+              <input type="text" id="novo-detalhe" class="form-control" style="width: 100%;" placeholder="ex: Relva Sintética 4G / Piso Flutuante">
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem;">
+              <button type="button" class="btn btn-secondary" onclick="closeModal('modal-novo-espaco')">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Guardar Recinto</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Projeto POO - Gestão de Reservas de Espaços Desportivos &copy; 2026</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    let espacos = [];
+
+    async function carregarEspacosAdmin() {
+      const user = getCurrentUser();
+      if (!user || !user.podeGerir) {
+        showAlert('Acesso restrito a Administradores.', 'error');
+        setTimeout(() => window.location.href = 'login_registo.html', 1000);
+        return;
+      }
+
+      try {
+        const resp = await fetch('/api/espacos');
+        espacos = await resp.json();
+        renderizar();
+      } catch (err) {
+        document.getElementById('tabela-admin-espacos').innerHTML = `
+          <tr><td colspan="9" style="text-align:center; color:#ef4444; padding:2rem;">Erro ao carregar recintos.</td></tr>`;
+      }
+    }
+
+    function renderizar() {
+      const tbody = document.getElementById('tabela-admin-espacos');
+      if (espacos.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:2rem; color:#64748b;">Nenhum espaço cadastrado.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = espacos.map(e => {
+        const eqStr = e.equipamentos && e.equipamentos.length > 0 
+          ? e.equipamentos.map(eq => `${eq.nome} (${eq.quantidadeDisponivel})`).join(', ') 
+          : 'Nenhum';
+
+        return `
+          <tr>
+            <td><strong>#${e.id}</strong></td>
+            <td><strong>${e.nome}</strong></td>
+            <td><span class="badge badge-tipo">${e.tipo}</span></td>
+            <td>${e.localizacao}</td>
+            <td>${e.capacidadeMaxima} pessoas</td>
+            <td style="font-weight:600; color:var(--primary);">${e.precoHora.toFixed(2)} €</td>
+            <td style="font-size:0.8rem; color:#475569;">${eqStr}</td>
+            <td>
+              <span class="badge ${e.estado === 'Disponivel' ? 'badge-confirmada' : 'badge-cancelada'}">
+                ${e.estado}
+              </span>
+            </td>
+            <td style="text-align: right;">
+              <button class="btn btn-danger btn-sm" onclick="removerEspaco('${e.id}')">Remover</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function removerEspaco(id) {
+      if (!confirm(`Tem a certeza que deseja remover o recinto #${id}?`)) return;
+      try {
+        const resp = await fetch(`/api/espacos/${id}`, { method: 'DELETE' });
+        const data = await resp.json();
+        if (resp.ok && data.sucesso) {
+          showAlert(data.mensagem, 'success');
+          carregarEspacosAdmin();
+        } else {
+          showAlert(data.mensagem || 'Falha ao remover recinto.', 'error');
+        }
+      } catch (err) {
+        showAlert('Erro de comunicação.', 'error');
+      }
+    }
+
+    document.getElementById('form-novo-espaco').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        nome: document.getElementById('novo-nome').value,
+        tipo: document.getElementById('novo-tipo').value,
+        precoHora: parseFloat(document.getElementById('novo-preco').value) || 20,
+        localizacao: document.getElementById('novo-local').value,
+        capacidadeMaxima: parseInt(document.getElementById('novo-capacidade').value) || 10,
+        infoEspecifica: document.getElementById('novo-detalhe').value
+      };
+
+      try {
+        const resp = await fetch('/api/espacos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+
+        if (resp.ok && data.sucesso) {
+          showAlert(data.mensagem, 'success');
+          closeModal('modal-novo-espaco');
+          document.getElementById('form-novo-espaco').reset();
+          carregarEspacosAdmin();
+        } else {
+          showAlert(data.mensagem || 'Falha ao registar espaço.', 'error');
+        }
+      } catch (err) {
+        showAlert('Erro ao registar novo espaço.', 'error');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', carregarEspacosAdmin);
+  </script>
+</body>
+</html>
