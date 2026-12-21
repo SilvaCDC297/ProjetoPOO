@@ -15,14 +15,14 @@
         "Id": "EQ-BOLA-FUT",
         "Nome": "Bolas de Futebol Regulamentares",
         "QuantidadeTotal": 10,
-        "QuantidadeDisponivel": 10,
+        "QuantidadeDisponivel": 9,
         "Estado": 1
       },
       {
         "Id": "EQ-REDE-FUT",
         "Nome": "Redes de Baliza Pro",
         "QuantidadeTotal": 2,
-        "QuantidadeDisponivel": 2,
+        "QuantidadeDisponivel": 1,
         "Estado": 0
       }
     ]
@@ -108,5 +108,70 @@
         "Estado": 0
       }
     ]
+  },
+  {
+    "$tipo": "campo_futebol",
+    "TipoPiso": "",
+    "TemIluminacao": true,
+    "Id": "ESP-85509",
+    "Nome": "campo sintetico",
+    "Tipo": 0,
+    "Localizacao": "setor sul",
+    "CapacidadeMaxima": 20,
+    "Estado": 0,
+    "PrecoHora": 30,
+    "Equipamentos": []
+  },
+  {
+    "$tipo": "campo_futebol",
+    "TipoPiso": "",
+    "TemIluminacao": true,
+    "Id": "ESP-58464",
+    "Nome": "campo sintetico",
+    "Tipo": 0,
+    "Localizacao": "setor sul",
+    "CapacidadeMaxima": 20,
+    "Estado": 0,
+    "PrecoHora": 30,
+    "Equipamentos": []
+  },
+  {
+    "$tipo": "campo_futebol",
+    "TipoPiso": "",
+    "TemIluminacao": true,
+    "Id": "ESP-90952",
+    "Nome": "campo sintetico",
+    "Tipo": 0,
+    "Localizacao": "setor sul",
+    "CapacidadeMaxima": 20,
+    "Estado": 0,
+    "PrecoHora": 30,
+    "Equipamentos": []
+  },
+  {
+    "$tipo": "campo_futebol",
+    "TipoPiso": "",
+    "TemIluminacao": true,
+    "Id": "ESP-46859",
+    "Nome": "campo sintetico",
+    "Tipo": 0,
+    "Localizacao": "setor sul",
+    "CapacidadeMaxima": 20,
+    "Estado": 0,
+    "PrecoHora": 30,
+    "Equipamentos": []
+  },
+  {
+    "$tipo": "campo_futebol",
+    "TipoPiso": "",
+    "TemIluminacao": true,
+    "Id": "ESP-97199",
+    "Nome": "campo sintetico",
+    "Tipo": 0,
+    "Localizacao": "setor sul",
+    "CapacidadeMaxima": 20,
+    "Estado": 0,
+    "PrecoHora": 30,
+    "Equipamentos": []
   }
 ]

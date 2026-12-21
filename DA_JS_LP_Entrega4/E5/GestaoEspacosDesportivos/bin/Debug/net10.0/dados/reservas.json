@@ -246,7 +246,7 @@
     "Data": "2027-02-01",
     "HoraInicio": "18:00:00",
     "HoraFim": "19:30:00",
-    "Estado": 1,
+    "Estado": 2,
     "DataCriacao": "2026-12-21T02:31:34.7731744+00:00",
     "ItensEquipamento": [
       {
@@ -254,7 +254,7 @@
           "Id": "EQ-BOLA-FUT",
           "Nome": "Bolas de Futebol Regulamentares",
           "QuantidadeTotal": 10,
-          "QuantidadeDisponivel": 8,
+          "QuantidadeDisponivel": 10,
           "Estado": 1
         },
         "QuantidadeRequisitada": 2
@@ -304,7 +304,7 @@
     "Data": "2027-03-13",
     "HoraInicio": "18:00:00",
     "HoraFim": "19:30:00",
-    "Estado": 1,
+    "Estado": 2,
     "DataCriacao": "2026-12-21T02:35:33.9436612+00:00",
     "ItensEquipamento": [
       {
@@ -312,7 +312,7 @@
           "Id": "EQ-BOLA-FUT",
           "Nome": "Bolas de Futebol Regulamentares",
           "QuantidadeTotal": 10,
-          "QuantidadeDisponivel": 8,
+          "QuantidadeDisponivel": 10,
           "Estado": 1
         },
         "QuantidadeRequisitada": 2
@@ -362,8 +362,416 @@
     "Data": "2026-12-23",
     "HoraInicio": "18:00:00",
     "HoraFim": "19:30:00",
-    "Estado": 0,
+    "Estado": 2,
     "DataCriacao": "2026-12-21T02:37:53.4222615+00:00",
+    "ItensEquipamento": [
+      {
+        "Equipamento": {
+          "Id": "EQ-BOLA-FUT",
+          "Nome": "Bolas de Futebol Regulamentares",
+          "QuantidadeTotal": 10,
+          "QuantidadeDisponivel": 10,
+          "Estado": 1
+        },
+        "QuantidadeRequisitada": 1
+      },
+      {
+        "Equipamento": {
+          "Id": "EQ-REDE-FUT",
+          "Nome": "Redes de Baliza Pro",
+          "QuantidadeTotal": 2,
+          "QuantidadeDisponivel": 2,
+          "Estado": 0
+        },
+        "QuantidadeRequisitada": 1
+      }
+    ]
+  },
+  {
+    "Id": "RES-608057",
+    "Utilizador": {
+      "$tipo": "normal",
+      "NumeroSocio": "S-1001",
+      "Telefone": "912345678",
+      "Id": "USR-62226",
+      "Nome": "Aluno / S\u00F3cio",
+      "Email": "aluno@estudante.pt",
+      "PasswordHash": "9B8769A4A742959A2D0298C36FB70623F2DFACDA8436237DF08D8DFD5B37374C",
+      "Perfil": 0
+    },
+    "Espaco": {
+      "$tipo": "campo_futebol",
+      "TipoPiso": "Sint\u00E9tico 4G",
+      "TemIluminacao": true,
+      "Id": "ESP-FUT-01",
+      "Nome": "Campo Sint\u00E9tico Principal",
+      "Tipo": 0,
+      "Localizacao": "Complexo Exterior - Setor Norte",
+      "CapacidadeMaxima": 22,
+      "Estado": 0,
+      "PrecoHora": 45,
+      "Equipamentos": [
+        {
+          "Id": "EQ-BOLA-FUT",
+          "Nome": "Bolas de Futebol Regulamentares",
+          "QuantidadeTotal": 10,
+          "QuantidadeDisponivel": 9,
+          "Estado": 1
+        },
+        {
+          "Id": "EQ-REDE-FUT",
+          "Nome": "Redes de Baliza Pro",
+          "QuantidadeTotal": 2,
+          "QuantidadeDisponivel": 1,
+          "Estado": 0
+        }
+      ]
+    },
+    "Data": "2026-12-22",
+    "HoraInicio": "18:00:00",
+    "HoraFim": "19:30:00",
+    "Estado": 2,
+    "DataCriacao": "2026-12-21T18:30:36.2609575+00:00",
+    "ItensEquipamento": [
+      {
+        "Equipamento": {
+          "Id": "EQ-BOLA-FUT",
+          "Nome": "Bolas de Futebol Regulamentares",
+          "QuantidadeTotal": 10,
+          "QuantidadeDisponivel": 9,
+          "Estado": 1
+        },
+        "QuantidadeRequisitada": 1
+      },
+      {
+        "Equipamento": {
+          "Id": "EQ-REDE-FUT",
+          "Nome": "Redes de Baliza Pro",
+          "QuantidadeTotal": 2,
+          "QuantidadeDisponivel": 1,
+          "Estado": 0
+        },
+        "QuantidadeRequisitada": 1
+      }
+    ]
+  },
+  {
+    "Id": "RES-528262",
+    "Utilizador": {
+      "$tipo": "normal",
+      "NumeroSocio": "S-1001",
+      "Telefone": "912345678",
+      "Id": "USR-62226",
+      "Nome": "Aluno / S\u00F3cio",
+      "Email": "aluno@estudante.pt",
+      "PasswordHash": "9B8769A4A742959A2D0298C36FB70623F2DFACDA8436237DF08D8DFD5B37374C",
+      "Perfil": 0
+    },
+    "Espaco": {
+      "$tipo": "campo_futebol",
+      "TipoPiso": "Sint\u00E9tico 4G",
+      "TemIluminacao": true,
+      "Id": "ESP-FUT-01",
+      "Nome": "Campo Sint\u00E9tico Principal",
+      "Tipo": 0,
+      "Localizacao": "Complexo Exterior - Setor Norte",
+      "CapacidadeMaxima": 22,
+      "Estado": 0,
+      "PrecoHora": 45,
+      "Equipamentos": [
+        {
+          "Id": "EQ-BOLA-FUT",
+          "Nome": "Bolas de Futebol Regulamentares",
+          "QuantidadeTotal": 10,
+          "QuantidadeDisponivel": 9,
+          "Estado": 1
+        },
+        {
+          "Id": "EQ-REDE-FUT",
+          "Nome": "Redes de Baliza Pro",
+          "QuantidadeTotal": 2,
+          "QuantidadeDisponivel": 1,
+          "Estado": 0
+        }
+      ]
+    },
+    "Data": "2026-12-22",
+    "HoraInicio": "15:00:00",
+    "HoraFim": "16:30:00",
+    "Estado": 2,
+    "DataCriacao": "2026-12-21T18:36:54.6528364+00:00",
+    "ItensEquipamento": [
+      {
+        "Equipamento": {
+          "Id": "EQ-BOLA-FUT",
+          "Nome": "Bolas de Futebol Regulamentares",
+          "QuantidadeTotal": 10,
+          "QuantidadeDisponivel": 9,
+          "Estado": 1
+        },
+        "QuantidadeRequisitada": 1
+      },
+      {
+        "Equipamento": {
+          "Id": "EQ-REDE-FUT",
+          "Nome": "Redes de Baliza Pro",
+          "QuantidadeTotal": 2,
+          "QuantidadeDisponivel": 1,
+          "Estado": 0
+        },
+        "QuantidadeRequisitada": 1
+      }
+    ]
+  },
+  {
+    "Id": "RES-468095",
+    "Utilizador": {
+      "$tipo": "normal",
+      "NumeroSocio": "S-1001",
+      "Telefone": "912345678",
+      "Id": "USR-62226",
+      "Nome": "Aluno / S\u00F3cio",
+      "Email": "aluno@estudante.pt",
+      "PasswordHash": "9B8769A4A742959A2D0298C36FB70623F2DFACDA8436237DF08D8DFD5B37374C",
+      "Perfil": 0
+    },
+    "Espaco": {
+      "$tipo": "campo_futebol",
+      "TipoPiso": "Sint\u00E9tico 4G",
+      "TemIluminacao": true,
+      "Id": "ESP-FUT-01",
+      "Nome": "Campo Sint\u00E9tico Principal",
+      "Tipo": 0,
+      "Localizacao": "Complexo Exterior - Setor Norte",
+      "CapacidadeMaxima": 22,
+      "Estado": 0,
+      "PrecoHora": 45,
+      "Equipamentos": [
+        {
+          "Id": "EQ-BOLA-FUT",
+          "Nome": "Bolas de Futebol Regulamentares",
+          "QuantidadeTotal": 10,
+          "QuantidadeDisponivel": 9,
+          "Estado": 1
+        },
+        {
+          "Id": "EQ-REDE-FUT",
+          "Nome": "Redes de Baliza Pro",
+          "QuantidadeTotal": 2,
+          "QuantidadeDisponivel": 1,
+          "Estado": 0
+        }
+      ]
+    },
+    "Data": "2026-12-22",
+    "HoraInicio": "18:00:00",
+    "HoraFim": "19:30:00",
+    "Estado": 2,
+    "DataCriacao": "2026-12-21T18:40:32.9468196+00:00",
+    "ItensEquipamento": [
+      {
+        "Equipamento": {
+          "Id": "EQ-BOLA-FUT",
+          "Nome": "Bolas de Futebol Regulamentares",
+          "QuantidadeTotal": 10,
+          "QuantidadeDisponivel": 9,
+          "Estado": 1
+        },
+        "QuantidadeRequisitada": 1
+      },
+      {
+        "Equipamento": {
+          "Id": "EQ-REDE-FUT",
+          "Nome": "Redes de Baliza Pro",
+          "QuantidadeTotal": 2,
+          "QuantidadeDisponivel": 1,
+          "Estado": 0
+        },
+        "QuantidadeRequisitada": 1
+      }
+    ]
+  },
+  {
+    "Id": "RES-779812",
+    "Utilizador": {
+      "$tipo": "normal",
+      "NumeroSocio": "S-1001",
+      "Telefone": "912345678",
+      "Id": "USR-62226",
+      "Nome": "Aluno / S\u00F3cio",
+      "Email": "aluno@estudante.pt",
+      "PasswordHash": "9B8769A4A742959A2D0298C36FB70623F2DFACDA8436237DF08D8DFD5B37374C",
+      "Perfil": 0
+    },
+    "Espaco": {
+      "$tipo": "campo_futebol",
+      "TipoPiso": "Sint\u00E9tico 4G",
+      "TemIluminacao": true,
+      "Id": "ESP-FUT-01",
+      "Nome": "Campo Sint\u00E9tico Principal",
+      "Tipo": 0,
+      "Localizacao": "Complexo Exterior - Setor Norte",
+      "CapacidadeMaxima": 22,
+      "Estado": 0,
+      "PrecoHora": 45,
+      "Equipamentos": [
+        {
+          "Id": "EQ-BOLA-FUT",
+          "Nome": "Bolas de Futebol Regulamentares",
+          "QuantidadeTotal": 10,
+          "QuantidadeDisponivel": 9,
+          "Estado": 1
+        },
+        {
+          "Id": "EQ-REDE-FUT",
+          "Nome": "Redes de Baliza Pro",
+          "QuantidadeTotal": 2,
+          "QuantidadeDisponivel": 1,
+          "Estado": 0
+        }
+      ]
+    },
+    "Data": "2026-12-22",
+    "HoraInicio": "18:00:00",
+    "HoraFim": "19:30:00",
+    "Estado": 2,
+    "DataCriacao": "2026-12-21T18:43:52.7779917+00:00",
+    "ItensEquipamento": [
+      {
+        "Equipamento": {
+          "Id": "EQ-BOLA-FUT",
+          "Nome": "Bolas de Futebol Regulamentares",
+          "QuantidadeTotal": 10,
+          "QuantidadeDisponivel": 9,
+          "Estado": 1
+        },
+        "QuantidadeRequisitada": 1
+      },
+      {
+        "Equipamento": {
+          "Id": "EQ-REDE-FUT",
+          "Nome": "Redes de Baliza Pro",
+          "QuantidadeTotal": 2,
+          "QuantidadeDisponivel": 1,
+          "Estado": 0
+        },
+        "QuantidadeRequisitada": 1
+      }
+    ]
+  },
+  {
+    "Id": "RES-154452",
+    "Utilizador": {
+      "$tipo": "normal",
+      "NumeroSocio": "S-1001",
+      "Telefone": "912345678",
+      "Id": "USR-62226",
+      "Nome": "Aluno / S\u00F3cio",
+      "Email": "aluno@estudante.pt",
+      "PasswordHash": "9B8769A4A742959A2D0298C36FB70623F2DFACDA8436237DF08D8DFD5B37374C",
+      "Perfil": 0
+    },
+    "Espaco": {
+      "$tipo": "campo_futebol",
+      "TipoPiso": "Sint\u00E9tico 4G",
+      "TemIluminacao": true,
+      "Id": "ESP-FUT-01",
+      "Nome": "Campo Sint\u00E9tico Principal",
+      "Tipo": 0,
+      "Localizacao": "Complexo Exterior - Setor Norte",
+      "CapacidadeMaxima": 22,
+      "Estado": 0,
+      "PrecoHora": 45,
+      "Equipamentos": [
+        {
+          "Id": "EQ-BOLA-FUT",
+          "Nome": "Bolas de Futebol Regulamentares",
+          "QuantidadeTotal": 10,
+          "QuantidadeDisponivel": 9,
+          "Estado": 1
+        },
+        {
+          "Id": "EQ-REDE-FUT",
+          "Nome": "Redes de Baliza Pro",
+          "QuantidadeTotal": 2,
+          "QuantidadeDisponivel": 1,
+          "Estado": 0
+        }
+      ]
+    },
+    "Data": "2026-12-22",
+    "HoraInicio": "18:00:00",
+    "HoraFim": "19:30:00",
+    "Estado": 2,
+    "DataCriacao": "2026-12-21T18:53:14.4154523+00:00",
+    "ItensEquipamento": [
+      {
+        "Equipamento": {
+          "Id": "EQ-BOLA-FUT",
+          "Nome": "Bolas de Futebol Regulamentares",
+          "QuantidadeTotal": 10,
+          "QuantidadeDisponivel": 9,
+          "Estado": 1
+        },
+        "QuantidadeRequisitada": 1
+      },
+      {
+        "Equipamento": {
+          "Id": "EQ-REDE-FUT",
+          "Nome": "Redes de Baliza Pro",
+          "QuantidadeTotal": 2,
+          "QuantidadeDisponivel": 1,
+          "Estado": 0
+        },
+        "QuantidadeRequisitada": 1
+      }
+    ]
+  },
+  {
+    "Id": "RES-661048",
+    "Utilizador": {
+      "$tipo": "normal",
+      "NumeroSocio": "S-1001",
+      "Telefone": "912345678",
+      "Id": "USR-62226",
+      "Nome": "Aluno / S\u00F3cio",
+      "Email": "aluno@estudante.pt",
+      "PasswordHash": "9B8769A4A742959A2D0298C36FB70623F2DFACDA8436237DF08D8DFD5B37374C",
+      "Perfil": 0
+    },
+    "Espaco": {
+      "$tipo": "campo_futebol",
+      "TipoPiso": "Sint\u00E9tico 4G",
+      "TemIluminacao": true,
+      "Id": "ESP-FUT-01",
+      "Nome": "Campo Sint\u00E9tico Principal",
+      "Tipo": 0,
+      "Localizacao": "Complexo Exterior - Setor Norte",
+      "CapacidadeMaxima": 22,
+      "Estado": 0,
+      "PrecoHora": 45,
+      "Equipamentos": [
+        {
+          "Id": "EQ-BOLA-FUT",
+          "Nome": "Bolas de Futebol Regulamentares",
+          "QuantidadeTotal": 10,
+          "QuantidadeDisponivel": 9,
+          "Estado": 1
+        },
+        {
+          "Id": "EQ-REDE-FUT",
+          "Nome": "Redes de Baliza Pro",
+          "QuantidadeTotal": 2,
+          "QuantidadeDisponivel": 1,
+          "Estado": 0
+        }
+      ]
+    },
+    "Data": "2026-12-22",
+    "HoraInicio": "18:00:00",
+    "HoraFim": "19:30:00",
+    "Estado": 1,
+    "DataCriacao": "2026-12-21T19:00:05.7661135+00:00",
     "ItensEquipamento": [
       {
         "Equipamento": {
