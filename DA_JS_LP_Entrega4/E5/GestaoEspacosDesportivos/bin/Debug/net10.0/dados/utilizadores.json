@@ -38,5 +38,75 @@
     "Email": "lara@estudante.pt",
     "PasswordHash": "9B8769A4A742959A2D0298C36FB70623F2DFACDA8436237DF08D8DFD5B37374C",
     "Perfil": 0
+  },
+  {
+    "$tipo": "normal",
+    "NumeroSocio": "S-1240",
+    "Telefone": "910000000",
+    "Id": "USR-90480",
+    "Nome": "Dinis",
+    "Email": "dinis@gmail.com",
+    "PasswordHash": "C0EF1352DEF4B8FB475787ABD3693671879D96DA8B87D3A84877F0E7E144BA9A",
+    "Perfil": 0
+  },
+  {
+    "$tipo": "normal",
+    "NumeroSocio": "S-5379",
+    "Telefone": "910000000",
+    "Id": "USR-45671",
+    "Nome": "Dinis",
+    "Email": "ddadjk@dd",
+    "PasswordHash": "7CC6426B51EB90079DF7E0056EE26F7AD5FDE767A566E8958D06AEC2510E69D7",
+    "Perfil": 0
+  },
+  {
+    "$tipo": "normal",
+    "NumeroSocio": "S-7620",
+    "Telefone": "910000000",
+    "Id": "USR-57903",
+    "Nome": "Dinis",
+    "Email": "dinis123@alves",
+    "PasswordHash": "8D969EEF6ECAD3C29A3A629280E686CF0C3F5D5A86AFF3CA12020C923ADC6C92",
+    "Perfil": 0
+  },
+  {
+    "$tipo": "normal",
+    "NumeroSocio": "S-6999",
+    "Telefone": "910000000",
+    "Id": "USR-37204",
+    "Nome": "joao",
+    "Email": "joa@gmail",
+    "PasswordHash": "8D969EEF6ECAD3C29A3A629280E686CF0C3F5D5A86AFF3CA12020C923ADC6C92",
+    "Perfil": 0
+  },
+  {
+    "$tipo": "normal",
+    "NumeroSocio": "S-3610",
+    "Telefone": "910000000",
+    "Id": "USR-03810",
+    "Nome": "lara",
+    "Email": "lara@gmail",
+    "PasswordHash": "8D969EEF6ECAD3C29A3A629280E686CF0C3F5D5A86AFF3CA12020C923ADC6C92",
+    "Perfil": 0
+  },
+  {
+    "$tipo": "normal",
+    "NumeroSocio": "S-9733",
+    "Telefone": "910000000",
+    "Id": "USR-50177",
+    "Nome": "Dinis",
+    "Email": "dinis123@gmail.com",
+    "PasswordHash": "8D969EEF6ECAD3C29A3A629280E686CF0C3F5D5A86AFF3CA12020C923ADC6C92",
+    "Perfil": 0
+  },
+  {
+    "$tipo": "normal",
+    "NumeroSocio": "S-276",
+    "Telefone": "910000000",
+    "Id": "USR-42132",
+    "Nome": "Dinis",
+    "Email": "dinisa@gmail",
+    "PasswordHash": "8D969EEF6ECAD3C29A3A629280E686CF0C3F5D5A86AFF3CA12020C923ADC6C92",
+    "Perfil": 0
   }
 ]

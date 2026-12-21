@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GestaoEspacosDesportivos")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+49875f7c512869b4369f011bffe1854c0d7838bf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ab6355cbe6f78eb40e33f5aee7992cc76f9dc659")]
 [assembly: System.Reflection.AssemblyProductAttribute("GestaoEspacosDesportivos")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GestaoEspacosDesportivos")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -22,7 +22,6 @@ C:\Users\diniz\OneDrive\Documentos\Legumix1\ProjetoPOO\DA_JS_LP_Entrega4\E5\Gest
 C:\Users\diniz\OneDrive\Documentos\Legumix1\ProjetoPOO\DA_JS_LP_Entrega4\E5\GestaoEspacosDesportivos\obj\Debug\net10.0\compressed\5ux2c65f3y-{0}-10o0jlkazj-10o0jlkazj.gz
 C:\Users\diniz\OneDrive\Documentos\Legumix1\ProjetoPOO\DA_JS_LP_Entrega4\E5\GestaoEspacosDesportivos\obj\Debug\net10.0\compressed\omnx6wj4mi-{0}-fljio1ylib-fljio1ylib.gz
 C:\Users\diniz\OneDrive\Documentos\Legumix1\ProjetoPOO\DA_JS_LP_Entrega4\E5\GestaoEspacosDesportivos\obj\Debug\net10.0\compressed\wd8dtegoac-{0}-8chc32lz7a-8chc32lz7a.gz
-C:\Users\diniz\OneDrive\Documentos\Legumix1\ProjetoPOO\DA_JS_LP_Entrega4\E5\GestaoEspacosDesportivos\obj\Debug\net10.0\compressed\782kkz6sp8-{0}-gtqmrboghc-gtqmrboghc.gz
 C:\Users\diniz\OneDrive\Documentos\Legumix1\ProjetoPOO\DA_JS_LP_Entrega4\E5\GestaoEspacosDesportivos\obj\Debug\net10.0\compressed\ikeuipfr4r-{0}-6dm18bvaev-6dm18bvaev.gz
 C:\Users\diniz\OneDrive\Documentos\Legumix1\ProjetoPOO\DA_JS_LP_Entrega4\E5\GestaoEspacosDesportivos\obj\Debug\net10.0\compressed\lwu4h71smr-{0}-pc63q3ws3n-pc63q3ws3n.gz
 C:\Users\diniz\OneDrive\Documentos\Legumix1\ProjetoPOO\DA_JS_LP_Entrega4\E5\GestaoEspacosDesportivos\obj\Debug\net10.0\compressed\em20l4mfpn-{0}-swmodbkszb-swmodbkszb.gz
@@ -37,3 +36,4 @@ C:\Users\diniz\OneDrive\Documentos\Legumix1\ProjetoPOO\DA_JS_LP_Entrega4\E5\Gest
 C:\Users\diniz\OneDrive\Documentos\Legumix1\ProjetoPOO\DA_JS_LP_Entrega4\E5\GestaoEspacosDesportivos\obj\Debug\net10.0\GestaoEspacosDesportivos.pdb
 C:\Users\diniz\OneDrive\Documentos\Legumix1\ProjetoPOO\DA_JS_LP_Entrega4\E5\GestaoEspacosDesportivos\obj\Debug\net10.0\GestaoEspacosDesportivos.genruntimeconfig.cache
 C:\Users\diniz\OneDrive\Documentos\Legumix1\ProjetoPOO\DA_JS_LP_Entrega4\E5\GestaoEspacosDesportivos\obj\Debug\net10.0\ref\GestaoEspacosDesportivos.dll
+C:\Users\diniz\OneDrive\Documentos\Legumix1\ProjetoPOO\DA_JS_LP_Entrega4\E5\GestaoEspacosDesportivos\obj\Debug\net10.0\compressed\782kkz6sp8-{0}-kv2mqqoytl-kv2mqqoytl.gz

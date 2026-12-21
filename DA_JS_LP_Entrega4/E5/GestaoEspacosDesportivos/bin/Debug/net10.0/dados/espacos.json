@@ -87,5 +87,26 @@
         "Estado": 1
       }
     ]
+  },
+  {
+    "$tipo": "sala_fitness",
+    "Climatizada": true,
+    "EspelhosIntegrais": true,
+    "Id": "ESP-FIT-01",
+    "Nome": "Est\u00FAdio de Fitness \u0026 Pilates",
+    "Tipo": 3,
+    "Localizacao": "Piso 1 - Gin\u00E1sio",
+    "CapacidadeMaxima": 25,
+    "Estado": 0,
+    "PrecoHora": 30,
+    "Equipamentos": [
+      {
+        "Id": "EQ-TAP-YOGA",
+        "Nome": "Tapetes de Yoga/Pilates",
+        "QuantidadeTotal": 30,
+        "QuantidadeDisponivel": 30,
+        "Estado": 0
+      }
+    ]
   }
 ]
